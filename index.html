@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSC336 Quiz Application</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-body-secondary">
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-3 mx-auto" style="max-width: 700px;">
+        <button id="themeToggle" class="btn btn-sm btn-outline-warning">☀️ Light Mode</button>
+        <div id="segmentedBar" class="d-flex flex-grow-1 ms-3"></div>
+    </div>
+
+    <div id="entry-screen" class="card shadow mx-auto" style="max-width: 500px;">
+        <div class="card-header bg-primary text-white text-center">
+            <h4>Student Information</h4>
+        </div>
+        <div class="card-body p-4">
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" id="input-name" class="form-control" placeholder="Enter your name" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Registration No.</label>
+                <input type="text" id="input-reg" class="form-control" placeholder="e.g. FA23-BCS-000" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Department</label>
+                <input type="text" id="input-dept" class="form-control" placeholder="e.g. Computer Science" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Semester</label>
+                <input type="text" id="input-sem" class="form-control" placeholder="e.g. 4th" required>
+            </div>
+            <button id="start-btn" class="btn btn-primary w-100">Start Quiz ➜</button>
+        </div>
+    </div>
+
+    <div class="card shadow-lg mx-auto d-none" style="max-width: 700px;" id="quiz-card">
+        <div class="card-header bg-dark text-white d-flex justify-content-between p-3">
+            <span id="q-count">Question 1 / 5</span>
+            <span id="timer" class="text-danger fw-bold">Time Left: 15s</span>
+        </div>
+        <div class="card-body bg-dark text-white p-4">
+            <h4 id="q-text" class="mb-4"></h4>
+            <div id="options-container" class="d-grid gap-3"></div>
+        </div>
+        <div class="card-footer bg-dark border-0 text-center pb-4">
+            <button id="next-btn" class="btn btn-success px-5 d-none">Next ➜</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="text-center d-none">
+        <div class="card p-5 shadow border-0 mx-auto" style="max-width: 600px;">
+            <h2 class="mb-3">Quiz Finished!</h2>
+            <div id="display-student-info" class="mb-4 text-start p-3 bg-light rounded text-dark">
+                </div>
+            <p class="fs-4">Score: <span id="final-score" class="text-primary fw-bold">0</span> / 5</p>
+            <button id="pdf-btn" class="btn btn-primary btn-lg mt-3">Download Results (PDF)</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
